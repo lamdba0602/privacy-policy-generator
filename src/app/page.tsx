@@ -1,65 +1,108 @@
-import Image from "next/image";
+import { PolicyGeneratorForm } from "@/components/PolicyGeneratorForm";
+import { Features } from "@/components/Features";
+import { HowItWorks } from "@/components/HowItWorks";
+import { FAQ } from "@/components/FAQ";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      {/* Hero Section */}
+      <section className="bg-gradient-to-b from-primary-light/50 to-white py-12 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <h1 className="text-3xl sm:text-5xl font-bold text-foreground leading-tight">
+            Free AI Privacy Policy Generator
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 text-lg sm:text-xl text-muted max-w-2xl mx-auto">
+            Generate a legally-compliant privacy policy for your website or app
+            in seconds. Covers GDPR, CCPA, CalOPPA, and more.
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
+            <span className="bg-white border border-border rounded-full px-4 py-1.5 text-muted">
+              GDPR Compliant
+            </span>
+            <span className="bg-white border border-border rounded-full px-4 py-1.5 text-muted">
+              CCPA Compliant
+            </span>
+            <span className="bg-white border border-border rounded-full px-4 py-1.5 text-muted">
+              No Signup Required
+            </span>
+            <span className="bg-white border border-border rounded-full px-4 py-1.5 text-muted">
+              100% Free
+            </span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Generator Form */}
+      <section id="generator" className="py-12 sm:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <PolicyGeneratorForm />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* How It Works */}
+      <HowItWorks />
+
+      {/* Features */}
+      <Features />
+
+      {/* FAQ with Schema Markup */}
+      <FAQ />
+
+      {/* SEO Content Section */}
+      <section className="py-12 sm:py-16 bg-card">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8">
+            Why Every Website Needs a Privacy Policy
+          </h2>
+          <div className="prose prose-lg max-w-none text-muted">
+            <p>
+              A privacy policy is a legal document that discloses how your
+              website or application collects, uses, stores, and protects user
+              data. In today&apos;s digital landscape, having a comprehensive
+              privacy policy isn&apos;t just best practice — it&apos;s a{" "}
+              <strong>legal requirement</strong> in most jurisdictions.
+            </p>
+            <h3 className="text-xl font-semibold text-foreground mt-6">
+              Legal Requirements
+            </h3>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                <strong>GDPR (EU)</strong>: Requires clear disclosure of data
+                processing activities, legal basis, and user rights. Fines up to
+                4% of annual revenue or €20 million.
+              </li>
+              <li>
+                <strong>CCPA/CPRA (California)</strong>: Requires disclosure of
+                data categories collected, purpose, and consumer rights. Applies
+                to businesses with $25M+ revenue or handling 100K+ consumers.
+              </li>
+              <li>
+                <strong>CalOPPA (California)</strong>: Requires any commercial
+                website collecting personal information from California residents
+                to post a privacy policy.
+              </li>
+              <li>
+                <strong>PIPEDA (Canada)</strong>: Requires organizations to be
+                transparent about their data practices.
+              </li>
+            </ul>
+            <h3 className="text-xl font-semibold text-foreground mt-6">
+              Third-Party Requirements
+            </h3>
+            <p>
+              Even if no law specifically requires it for your business, many
+              platforms mandate a privacy policy:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Google AdSense and Google Analytics require a privacy policy</li>
+              <li>Apple App Store and Google Play Store require one for all apps</li>
+              <li>Facebook, Instagram, and other social platforms require it for apps and integrations</li>
+              <li>Payment processors like Stripe and PayPal require it</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
